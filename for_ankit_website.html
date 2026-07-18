@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Ankit ❤️</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --pink:#ffd6e7;
+      --pink-deep:#ff8fb3;
+      --lav:#e9dbff;
+      --peach:#ffe3d1;
+      --beige:#fff7ec;
+      --cream:#fffdf9;
+      --text:#6b4b5f;
+      --shadow:0 10px 35px rgba(255, 148, 186, 0.18);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      overflow-x:hidden;
+      font-family:'Nunito', system-ui, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 15% 20%, rgba(255,214,231,.95), transparent 18%),
+        radial-gradient(circle at 85% 15%, rgba(233,219,255,.8), transparent 20%),
+        radial-gradient(circle at 80% 80%, rgba(255,227,209,.9), transparent 22%),
+        linear-gradient(180deg, #fffdfc 0%, #fff7fb 35%, #fffaf3 100%);
+      cursor:none;
+    }
+    .font-hand{font-family:'Caveat', cursive}
+    .glass{
+      background:rgba(255,255,255,.72);
+      backdrop-filter:blur(14px);
+      border:1px solid rgba(255,255,255,.7);
+      box-shadow:var(--shadow);
+    }
+    .section-title{font-size:clamp(2rem,5vw,3.75rem);line-height:1.05}
+    .fade-up{opacity:0;transform:translateY(26px);transition:all .8s cubic-bezier(.22,1,.36,1)}
+    .fade-up.visible{opacity:1;transform:translateY(0)}
+    .sparkle{
+      position:absolute;
+      width:10px;height:10px;
+      background:radial-gradient(circle, #fff 0%, #fff 20%, #ffd1ef 45%, transparent 70%);
+      border-radius:50%;
+      animation: twinkle 2.4s infinite ease-in-out;
+      pointer-events:none;
+    }
+    @keyframes twinkle{
+      0%,100%{transform:scale(.4);opacity:.2}
+      50%{transform:scale(1.35);opacity:1}
+    }
+    .heart-float, .paw-float{
+      position:fixed;
+      pointer-events:none;
+      z-index:10;
+      opacity:.8;
+      animation: floatUp linear forwards;
+      filter:drop-shadow(0 4px 10px rgba(255,133,171,.35));
+    }
+    @keyframes floatUp{
+      0%{transform:translateY(0) scale(.8) rotate(0deg);opacity:0}
+      10%{opacity:.95}
+      100%{transform:translateY(-110vh) scale(1.25) rotate(18deg);opacity:0}
+    }
+    .paw-print{
+      position:fixed;
+      width:24px;height:24px;
+      pointer-events:none;
+      opacity:.16;
+      z-index:9;
+      transform:translate(-50%,-50%) rotate(var(--rot,0deg));
+      animation:pawFade 3s ease-out forwards;
+    }
+    @keyframes pawFade{0%{opacity:.22;scale:.8}100%{opacity:0;scale:1.25}}
+    .cute-btn{
+      position:relative;
+      overflow:hidden;
+      transition:transform .28s ease, box-shadow .28s ease, background .28s ease;
+      box-shadow:0 12px 24px rgba(255, 150, 186, .22);
+    }
+    .cute-btn:hover{transform:translateY(-3px) scale(1.02)}
+    .cute-btn:active{transform:translateY(0) scale(.98)}
+    .cute-btn::after{
+      content:'';
+      position:absolute;inset:0;
+      background:linear-gradient(120deg, transparent 20%, rgba(255,255,255,.45) 48%, transparent 75%);
+      transform:translateX(-120%);
+      transition:transform .8s ease;
+    }
+    .cute-btn:hover::after{transform:translateX(120%)}
+    .cat-wrap{position:relative; width:min(88vw, 390px); aspect-ratio:1/1; margin-inline:auto;}
+    .cat{
+      position:absolute; inset:0;
+      animation: bob 4s ease-in-out infinite;
+      transform-origin:center bottom;
+    }
+    @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+    .hero-cat.walking{animation:walkCloser 2.3s ease forwards}
+    @keyframes walkCloser{
+      0%{transform:scale(1) translateY(0)}
+      30%{transform:scale(1.06) translateY(4px)}
+      60%{transform:scale(1.18) translateY(8px)}
+      100%{transform:scale(1.32) translateY(20px)}
+    }
+    .blink .eye-left, .blink .eye-right{transform-origin:center center; animation:blink 4.8s infinite}
+    @keyframes blink{0%,44%,48%,100%{transform:scaleY(1)}46%{transform:scaleY(.08)}}
+    .speech{opacity:0;transform:translateY(22px) scale(.98);transition:all .8s ease}
+    .speech.show{opacity:1;transform:translateY(0) scale(1)}
+    .memory-card, .love-card, .promise-card, .funny-card{
+      transition:transform .35s ease, box-shadow .35s ease;
+    }
+    .memory-card:hover, .love-card:hover, .promise-card:hover, .funny-card:hover{
+      transform:translateY(-6px) rotate(-.5deg);
+      box-shadow:0 18px 40px rgba(255, 148, 186, 0.2);
+    }
+    .love-card{opacity:0; transform:translateY(24px) scale(.96)}
+    .love-card.show{animation:cardPop .55s cubic-bezier(.2,1.1,.2,1) forwards}
+    @keyframes cardPop{to{opacity:1;transform:translateY(0) scale(1)}}
+    .letter{
+      transform-style:preserve-3d;
+      animation:floatLetter 3.8s ease-in-out infinite;
+    }
+    @keyframes floatLetter{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-8px) rotate(1deg)}}
+    .loader{
+      position:fixed; inset:0; z-index:60;
+      display:grid; place-items:center;
+      background:linear-gradient(180deg, #fff7fb, #fffdf9);
+      transition:opacity .7s ease, visibility .7s ease;
+    }
+    .loader.hide{opacity:0;visibility:hidden}
+    .loader-heart{animation:pulseHeart 1.2s infinite ease-in-out}
+    @keyframes pulseHeart{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+    .particles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+    .particle{position:absolute;border-radius:999px;opacity:.35;animation:drift linear infinite}
+    @keyframes drift{from{transform:translateY(110vh) translateX(0)}to{transform:translateY(-15vh) translateX(40px)}}
+    .music-toggle{
+      position:fixed;right:18px;bottom:18px;z-index:40;
+      width:58px;height:58px;border-radius:999px;border:none;
+      background:linear-gradient(135deg, #ffd8eb, #f5e8ff);
+      box-shadow:0 12px 25px rgba(255, 145, 181, 0.22);
+    }
+    .cursor-paw{
+      position:fixed;left:0;top:0;width:28px;height:28px;pointer-events:none;z-index:70;
+      transform:translate(-50%,-50%);
+      transition:transform .08s linear;
+      filter:drop-shadow(0 2px 5px rgba(255,140,170,.22));
+    }
+    .runaway-zone{position:relative;min-height:170px}
+    .run-btn{transition:left .18s ease, top .18s ease, transform .2s ease; position:absolute}
+    .confetti-piece{position:fixed;top:-18px;width:10px;height:18px;opacity:.95;pointer-events:none;z-index:80;animation:confettiFall 2.6s linear forwards}
+    @keyframes confettiFall{
+      to{transform:translateY(110vh) rotate(720deg);opacity:0}
+    }
+    .tiny-note{font-size:.95rem;opacity:.8}
+    .cat-shadow{filter:drop-shadow(0 18px 24px rgba(255,158,184,.18))}
+    .bg-glow{position:absolute;inset:auto; border-radius:999px; filter:blur(35px); opacity:.55; z-index:-1}
+    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr; gap:2rem; align-items:center}
+    @media (max-width: 900px){
+      .hero-grid{grid-template-columns:1fr; gap:1rem}
+      .runaway-zone{min-height:210px}
+      .music-toggle{right:14px;bottom:14px}
+    }
+  </style>
+</head>
+<body>
+  <div class="loader" id="loader">
+    <div class="text-center px-6">
+      <div class="loader-heart text-6xl mb-4">❤️</div>
+      <div class="font-hand text-5xl text-pink-400">For Ankit</div>
+      <p class="mt-3 text-lg text-rose-400">Adding tiny hearts, sleepy cats and lots of love...</p>
+    </div>
+  </div>
+
+  <div class="particles" id="particles"></div>
+  <div id="floatingLayer"></div>
+
+  <div class="cursor-paw hidden md:block" id="pawCursor" aria-hidden="true">
+    <svg viewBox="0 0 64 64" fill="none">
+      <ellipse cx="18" cy="17" rx="7" ry="9" fill="#ffc4dd"/>
+      <ellipse cx="31" cy="12" rx="7" ry="9" fill="#ffc4dd"/>
+      <ellipse cx="45" cy="16" rx="7" ry="9" fill="#ffc4dd"/>
+      <ellipse cx="51" cy="29" rx="6" ry="8" fill="#ffc4dd"/>
+      <path d="M20 35c0-8 6-14 14-14s15 7 15 16c0 9-7 16-16 16S20 45 20 35Z" fill="#ffb3d4"/>
+    </svg>
+  </div>
+
+  <button id="musicToggle" class="music-toggle flex items-center justify-center text-2xl" aria-label="Toggle music">🎵</button>
+
+  <main class="relative z-10">
+    <section class="min-h-screen flex items-center px-5 md:px-8 py-12">
+      <div class="max-w-6xl mx-auto w-full hero-grid">
+        <div class="fade-up visible">
+          <div class="inline-flex items-center gap-2 rounded-full px-4 py-2 glass text-sm md:text-base mb-6">
+            <span>🐾 handmade with love</span>
+            <span>•</span>
+            <span>by Hina</span>
+          </div>
+          <h1 class="section-title font-extrabold text-rose-400">Hi Ankit... ❤️</h1>
+          <p class="mt-5 text-lg md:text-2xl max-w-xl leading-relaxed">I made something just for you.</p>
+          <p class="mt-3 font-hand text-3xl md:text-4xl text-fuchsia-400">A tiny soft place for my heart to reach yours.</p>
+          <button id="startBtn" class="cute-btn mt-8 px-7 py-4 rounded-full bg-gradient-to-r from-rose-300 to-fuchsia-200 text-white font-bold text-lg md:text-xl">Click me please 🥺</button>
+        </div>
+
+        <div class="cat-wrap fade-up visible">
+          <div class="bg-glow w-48 h-48 bg-pink-200/70 left-1/2 -translate-x-1/2 bottom-10"></div>
+          <svg id="heroCat" class="cat hero-cat blink cat-shadow" viewBox="0 0 400 400" aria-label="cute animated cat holding a heart">
+            <g>
+              <ellipse cx="200" cy="330" rx="95" ry="24" fill="#ffdce9"/>
+              <path d="M132 144 L110 96 L156 126" fill="#ffe6ef"/>
+              <path d="M268 144 L290 96 L244 126" fill="#ffe6ef"/>
+              <circle cx="200" cy="190" r="95" fill="#fffaf6" stroke="#ffd6e7" stroke-width="6"/>
+              <circle cx="160" cy="210" r="17" fill="#ffcadf" class="eye-left"/>
+              <circle cx="240" cy="210" r="17" fill="#ffcadf" class="eye-right"/>
+              <circle cx="160" cy="210" r="9" fill="#4b3a46" class="eye-left"/>
+              <circle cx="240" cy="210" r="9" fill="#4b3a46" class="eye-right"/>
+              <path d="M188 236 Q200 248 212 236" stroke="#d9859e" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <circle cx="200" cy="228" r="8" fill="#ffb4ca"/>
+              <path d="M103 272 C125 255 140 248 160 245" stroke="#ffd2e3" stroke-width="12" stroke-linecap="round" fill="none"/>
+              <path d="M297 272 C275 255 260 248 240 245" stroke="#ffd2e3" stroke-width="12" stroke-linecap="round" fill="none"/>
+              <path d="M138 266 Q200 330 262 266" fill="#fff3f8" stroke="#ffd9e8" stroke-width="6"/>
+              <path d="M177 270 C176 248 185 236 199 236 C214 236 223 249 222 270" fill="#ff7da8"/>
+              <path d="M199 236 C215 226 230 232 230 248 C230 267 209 274 199 287 C189 274 168 267 168 248 C168 232 183 226 199 236Z" fill="#ff90b8"/>
+              <circle cx="124" cy="227" r="10" fill="#ffdbe7"/>
+              <circle cx="276" cy="227" r="10" fill="#ffdbe7"/>
+              <path d="M120 235 h-34 M120 246 h-38 M280 235 h34 M280 246 h38" stroke="#d9abc1" stroke-width="4" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="messageSection" class="px-5 md:px-8 py-10 opacity-0 pointer-events-none transition-all duration-700">
+      <div class="max-w-4xl mx-auto text-center">
+        <div id="speechBox" class="speech glass rounded-[2rem] p-6 md:p-10 relative max-w-3xl mx-auto">
+          <div class="absolute -top-4 left-16 w-8 h-8 bg-white/80 rotate-45"></div>
+          <p class="font-hand text-4xl md:text-5xl text-rose-400">I know you're upset...</p>
+          <p class="mt-4 text-lg md:text-2xl">I can't promise I'll never make mistakes...</p>
+          <p class="mt-3 text-lg md:text-2xl font-bold text-fuchsia-400">But I can promise I'll never stop choosing you.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="px-5 md:px-8 py-14">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center fade-up">
+          <p class="font-hand text-4xl md:text-5xl text-rose-400">Cute Memory Section</p>
+          <h2 class="section-title font-extrabold mt-3">Tiny thank-you notes</h2>
+        </div>
+        <div class="grid md:grid-cols-2 xl:grid-cols-4 gap-5 mt-10">
+          <div class="memory-card fade-up glass rounded-[1.8rem] p-6">
+            <div class="text-5xl">🐱</div><p class="mt-4 text-lg font-bold">🐾 Thank you for every smile.</p>
+          </div>
+          <div class="memory-card fade-up glass rounded-[1.8rem] p-6">
+            <div class="text-5xl">🐾</div><p class="mt-4 text-lg font-bold">🐾 Thank you for every laugh.</p>
+          </div>
+          <div class="memory-card fade-up glass rounded-[1.8rem] p-6">
+            <div class="text-5xl">🎀</div><p class="mt-4 text-lg font-bold">🐾 Thank you for being patient.</p>
+          </div>
+          <div class="memory-card fade-up glass rounded-[1.8rem] p-6">
+            <div class="text-5xl">💗</div><p class="mt-4 text-lg font-bold">🐾 Thank you for loving me.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="px-5 md:px-8 py-14">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center fade-up">
+          <p class="font-hand text-4xl md:text-5xl text-fuchsia-400">Reasons I Love You</p>
+          <h2 class="section-title font-extrabold mt-3">Little things, forever things</h2>
+        </div>
+        <div id="loveGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-10">
+          <div class="love-card glass rounded-[1.8rem] p-6 text-lg font-bold">❤️ Your smile</div>
+          <div class="love-card glass rounded-[1.8rem] p-6 text-lg font-bold">❤️ Your voice</div>
+          <div class="love-card glass rounded-[1.8rem] p-6 text-lg font-bold">❤️ The way you care</div>
+          <div class="love-card glass rounded-[1.8rem] p-6 text-lg font-bold">❤️ The way you understand me</div>
+          <div class="love-card glass rounded-[1.8rem] p-6 text-lg font-bold">❤️ Everything about you</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="px-5 md:px-8 py-14">
+      <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-6 items-stretch">
+        <div class="funny-card fade-up glass rounded-[2rem] p-8 text-center">
+          <div class="text-7xl mb-4">😾</div>
+          <h3 class="font-hand text-5xl text-rose-400">I don't like this fight.</h3>
+          <p class="mt-4 text-lg">Even the grumpy cat agrees this whole thing feels way too serious.</p>
+        </div>
+        <div class="funny-card fade-up glass rounded-[2rem] p-8 text-center">
+          <div class="text-7xl mb-4">🐱🐱</div>
+          <h3 class="font-hand text-5xl text-fuchsia-400">We look much cuter when we're together.</h3>
+          <p class="mt-4 text-lg">Like two sleepy cats sharing one blanket and absolutely no ego.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="px-5 md:px-8 py-14">
+      <div class="max-w-4xl mx-auto promise-card fade-up">
+        <div class="letter glass rounded-[2rem] p-8 md:p-10 relative overflow-hidden">
+          <div class="absolute top-0 left-0 w-full h-3 bg-gradient-to-r from-rose-200 via-pink-200 to-purple-200"></div>
+          <div class="text-5xl mb-4">💌</div>
+          <p class="font-hand text-5xl text-rose-400">My Promise</p>
+          <div class="mt-6 space-y-4 text-lg md:text-2xl">
+            <p>I'll keep trying.</p>
+            <p>I'll keep learning.</p>
+            <p class="font-bold text-fuchsia-400">I'll keep choosing us.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="px-5 md:px-8 py-14">
+      <div class="max-w-4xl mx-auto text-center glass rounded-[2rem] p-8 md:p-10 fade-up">
+        <p class="font-hand text-5xl text-rose-400">Mini Game</p>
+        <h2 class="section-title font-extrabold mt-2">Forgive me?</h2>
+        <div class="runaway-zone mt-10" id="runawayZone">
+          <button id="noBtn" class="run-btn cute-btn px-6 py-3 rounded-full bg-white text-rose-400 font-bold border border-rose-200" style="left:18%; top:38%;">No</button>
+          <button id="maybeBtn" class="cute-btn px-6 py-3 rounded-full bg-gradient-to-r from-purple-200 to-pink-200 text-white font-bold" style="position:absolute; left:56%; top:38%;">Maybe</button>
+          <button id="yesBtn" class="cute-btn hidden px-8 py-4 rounded-full bg-gradient-to-r from-rose-300 to-fuchsia-300 text-white font-extrabold text-lg mx-auto">Yes ❤️</button>
+        </div>
+        <p id="gameHint" class="tiny-note mt-8">Hint: the “No” button is as dramatic as I am.</p>
+      </div>
+    </section>
+
+    <section class="px-5 md:px-8 pt-14 pb-24">
+      <div class="max-w-5xl mx-auto glass rounded-[2.2rem] overflow-hidden fade-up">
+        <div class="grid md:grid-cols-2 gap-0 items-center">
+          <div class="p-8 md:p-10 order-2 md:order-1">
+            <h2 class="section-title font-extrabold text-rose-400">You are important to me.</h2>
+            <p class="mt-4 text-xl md:text-2xl leading-relaxed">I miss you.</p>
+            <p class="mt-3 text-xl md:text-2xl leading-relaxed">I hope we smile together again soon.</p>
+            <p class="mt-8 font-hand text-4xl text-fuchsia-400">Made with lots of love,</p>
+            <p class="font-hand text-5xl text-rose-400">❤️ Hina</p>
+          </div>
+          <div class="p-6 md:p-10 order-1 md:order-2">
+            <svg class="w-full h-auto cat-shadow" viewBox="0 0 420 320" aria-label="sleeping cat hugging another cat">
+              <ellipse cx="220" cy="276" rx="118" ry="24" fill="#ffe4ef"/>
+              <g>
+                <ellipse cx="160" cy="170" rx="82" ry="62" fill="#fffaf6" stroke="#ffd9e7" stroke-width="6"/>
+                <path d="M106 124 L90 88 L126 110" fill="#ffeef5"/>
+                <path d="M212 124 L228 88 L192 110" fill="#ffeef5"/>
+                <ellipse cx="142" cy="168" rx="10" ry="4" fill="#6e5564"/>
+                <ellipse cx="178" cy="168" rx="10" ry="4" fill="#6e5564"/>
+                <path d="M148 188 Q160 196 172 188" stroke="#db99b0" stroke-width="4" fill="none" stroke-linecap="round"/>
+              </g>
+              <g>
+                <ellipse cx="250" cy="188" rx="88" ry="66" fill="#ffe7d8" stroke="#ffd3bf" stroke-width="6"/>
+                <path d="M194 142 L178 108 L215 129" fill="#fff0e6"/>
+                <path d="M308 142 L324 108 L287 129" fill="#fff0e6"/>
+                <ellipse cx="233" cy="184" rx="11" ry="4.5" fill="#6e5564"/>
+                <ellipse cx="269" cy="184" rx="11" ry="4.5" fill="#6e5564"/>
+                <path d="M238 205 Q250 213 262 205" stroke="#db99b0" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <path d="M185 196 Q214 218 230 240" stroke="#ffc3d8" stroke-width="15" fill="none" stroke-linecap="round"/>
+              </g>
+              <text x="210" y="44" text-anchor="middle" font-size="24" fill="#ff8fb3" font-family="Caveat, cursive">sleepy hugs fix almost everything</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const qs = (s,p=document)=>p.querySelector(s);
+    const qsa = (s,p=document)=>[...p.querySelectorAll(s)];
+    const floatingLayer = qs('#floatingLayer');
+    const loader = qs('#loader');
+    const pawCursor = qs('#pawCursor');
+    const startBtn = qs('#startBtn');
+    const heroCat = qs('#heroCat');
+    const messageSection = qs('#messageSection');
+    const speechBox = qs('#speechBox');
+    const loveCards = qsa('.love-card');
+    const noBtn = qs('#noBtn');
+    const maybeBtn = qs('#maybeBtn');
+    const yesBtn = qs('#yesBtn');
+    const runawayZone = qs('#runawayZone');
+    const gameHint = qs('#gameHint');
+    const musicToggle = qs('#musicToggle');
+    const particles = qs('#particles');
+
+    let audioCtx, musicInterval, musicOn = false, meowVariant = 0;
+
+    function initAudio(){
+      if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if(audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function tone(freq, start, duration, type='sine', vol=.04){
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, start);
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(vol, start + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+      osc.connect(gain).connect(audioCtx.destination);
+      osc.start(start);
+      osc.stop(start + duration + 0.04);
+    }
+
+    function playMeow(){
+      initAudio();
+      const now = audioCtx.currentTime;
+      const v = meowVariant++ % 3;
+      const start = 620 + v*40;
+      tone(start, now, 0.12, 'triangle', .05);
+      tone(start*0.86, now+0.11, 0.18, 'sine', .045);
+      tone(start*0.7, now+0.24, 0.16, 'triangle', .04);
+    }
+
+    function startMusic(){
+      initAudio();
+      if(musicInterval) return;
+      const notes = [523.25, 659.25, 587.33, 659.25, 783.99, 659.25, 587.33, 523.25];
+      let i = 0;
+      const playLoop = ()=>{
+        const now = audioCtx.currentTime;
+        tone(notes[i%notes.length], now, .42, 'sine', .028);
+        tone(notes[(i+2)%notes.length]/2, now, .55, 'triangle', .018);
+        i++;
+      };
+      playLoop();
+      musicInterval = setInterval(playLoop, 520);
+      musicOn = true;
+      musicToggle.textContent = '🔇';
+    }
+
+    function stopMusic(){
+      clearInterval(musicInterval);
+      musicInterval = null;
+      musicOn = false;
+      musicToggle.textContent = '🎵';
+    }
+
+    musicToggle.addEventListener('click', ()=>{
+      playMeow();
+      musicOn ? stopMusic() : startMusic();
+    });
+
+    function createParticles(){
+      for(let i=0;i<28;i++){
+        const p = document.createElement('span');
+        p.className = 'particle';
+        const size = 6 + Math.random()*18;
+        p.style.width = size+'px';
+        p.style.height = size+'px';
+        p.style.left = Math.random()*100 + 'vw';
+        p.style.bottom = (-10 - Math.random()*80) + 'px';
+        p.style.background = i%3===0 ? 'rgba(255,190,216,.95)' : (i%3===1 ? 'rgba(234,220,255,.95)' : 'rgba(255,228,208,.95)');
+        p.style.animationDuration = 14 + Math.random()*14 + 's';
+        p.style.animationDelay = (-Math.random()*20) + 's';
+        particles.appendChild(p);
+      }
+    }
+
+    function createSparkles(){
+      for(let i=0;i<18;i++){
+        const s = document.createElement('span');
+        s.className = 'sparkle';
+        s.style.left = Math.random()*100 + '%';
+        s.style.top = Math.random()*100 + '%';
+        s.style.animationDelay = (Math.random()*2.4) + 's';
+        document.body.appendChild(s);
+      }
+    }
+
+    function floatHeart(){
+      const el = document.createElement('div');
+      el.className = 'heart-float';
+      el.textContent = Math.random()>.25 ? '💗' : '💖';
+      el.style.left = Math.random()*100 + 'vw';
+      el.style.bottom = '-30px';
+      el.style.fontSize = (14 + Math.random()*24) + 'px';
+      el.style.animationDuration = (8 + Math.random()*7) + 's';
+      floatingLayer.appendChild(el);
+      setTimeout(()=>el.remove(), 15000);
+    }
+
+    function dropPaw(x, y){
+      const paw = document.createElement('div');
+      paw.className = 'paw-print';
+      paw.style.left = x + 'px';
+      paw.style.top = y + 'px';
+      paw.style.setProperty('--rot', (Math.random()*60-30)+'deg');
+      paw.innerHTML = `<svg viewBox="0 0 64 64" fill="none">
+        <ellipse cx="18" cy="17" rx="7" ry="9" fill="#ffc4dd"/>
+        <ellipse cx="31" cy="12" rx="7" ry="9" fill="#ffc4dd"/>
+        <ellipse cx="45" cy="16" rx="7" ry="9" fill="#ffc4dd"/>
+        <ellipse cx="51" cy="29" rx="6" ry="8" fill="#ffc4dd"/>
+        <path d="M20 35c0-8 6-14 14-14s15 7 15 16c0 9-7 16-16 16S20 45 20 35Z" fill="#ffb3d4"/>
+      </svg>`;
+      document.body.appendChild(paw);
+      setTimeout(()=>paw.remove(), 2800);
+    }
+
+    let lastPawY = 0;
+    window.addEventListener('scroll', ()=>{
+      const y = window.scrollY;
+      if(Math.abs(y-lastPawY)>120){
+        lastPawY = y;
+        dropPaw(window.innerWidth*(0.15 + Math.random()*0.7), window.innerHeight*(0.3 + Math.random()*0.45));
+      }
+    }, {passive:true});
+
+    document.addEventListener('mousemove', (e)=>{
+      if(window.innerWidth < 768) return;
+      pawCursor.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+    });
+
+    function revealOnScroll(){
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if(entry.isIntersecting){
+            entry.target.classList.add('visible');
+            if(entry.target.id === 'loveGrid') showLoveCards();
+          }
+        });
+      }, {threshold: .16});
+      qsa('.fade-up').forEach(el=>observer.observe(el));
+      observer.observe(qs('#loveGrid'));
+    }
+
+    let loveShown = false;
+    function showLoveCards(){
+      if(loveShown) return;
+      loveShown = true;
+      loveCards.forEach((card, i)=> setTimeout(()=>card.classList.add('show'), i*220));
+    }
+
+    function startStory(){
+      playMeow();
+      heroCat.classList.add('walking');
+      messageSection.classList.remove('opacity-0','pointer-events-none');
+      setTimeout(()=>speechBox.classList.add('show'), 900);
+      setTimeout(()=>messageSection.scrollIntoView({behavior:'smooth', block:'center'}), 700);
+      for(let i=0;i<10;i++) setTimeout(floatHeart, i*180);
+    }
+    startBtn.addEventListener('click', startStory);
+
+    function moveNoBtn(){
+      playMeow();
+      const rect = runawayZone.getBoundingClientRect();
+      const btnW = noBtn.offsetWidth;
+      const btnH = noBtn.offsetHeight;
+      const maxX = Math.max(12, rect.width - btnW - 12);
+      const maxY = Math.max(16, rect.height - btnH - 16);
+      noBtn.style.left = Math.random()*maxX + 'px';
+      noBtn.style.top = Math.random()*maxY + 'px';
+    }
+
+    ['mouseenter','pointerdown','touchstart'].forEach(evt => noBtn.addEventListener(evt, moveNoBtn));
+    maybeBtn.addEventListener('click', ()=>{
+      playMeow();
+      gameHint.textContent = '“Maybe” is basically a shy “yes”, right?';
+      maybeBtn.classList.add('hidden');
+      setTimeout(()=>{
+        noBtn.classList.add('hidden');
+        yesBtn.classList.remove('hidden');
+      }, 500);
+    });
+
+    yesBtn.addEventListener('click', ()=>{
+      playMeow();
+      launchConfetti();
+      gameHint.innerHTML = 'Yay... thank you 🥹 <br> Hina wins one tiny second chance.';
+      yesBtn.textContent = 'You clicked yes ❤️';
+      yesBtn.classList.add('scale-105');
+    });
+
+    function launchConfetti(){
+      const colors = ['#ffd6e7','#f9c5ff','#ffe3d1','#fff','#ff9fbe'];
+      for(let i=0;i<90;i++){
+        const c = document.createElement('div');
+        c.className = 'confetti-piece';
+        c.style.left = Math.random()*100 + 'vw';
+        c.style.background = colors[i%colors.length];
+        c.style.transform = `translateY(0) rotate(${Math.random()*120}deg)`;
+        c.style.animationDuration = (1.8 + Math.random()*1.8) + 's';
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(), 3800);
+      }
+    }
+
+    qsa('button').forEach(btn=>btn.addEventListener('click', playMeow));
+
+    setInterval(floatHeart, 1200);
+    createParticles();
+    createSparkles();
+    revealOnScroll();
+
+    window.addEventListener('load', ()=> setTimeout(()=> loader.classList.add('hide'), 1200));
+  </script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v4513226cdae34746b4dedf0b4dfa099e1781791509496" integrity="sha512-ZE9pZaUXND66v380QUtch/5sE9tPFh2zg45pR2PB0CVkCtOREv2AJKkSidISWkysEuQ0EH8faUU5du78bx87UQ==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
